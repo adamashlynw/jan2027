@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="St. Lucia Planner" />
+  <title>Saint Lucia Honeymoon Trip Planner (Masked)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & TROPICAL RESORT PALETTE (Zero External Dependencies)
+       ========================================================================== */
+    :root {
+      --teal-900: #063f45;
+      --teal-800: #0b5d66;
+      --teal-700: #0e7480;
+      --teal-600: #14919b;
+      --teal-100: #e0f5f7;
+      --teal-50: #f2fbfc;
+      --coral-600: #d95d39;
+      --coral-500: #e86f52;
+      --coral-100: #fdebe6;
+      --sand-100: #faf7f2;
+      --sand-200: #f2ece1;
+      --gold-600: #b47b2b;
+      --gold-100: #fbf3e4;
+      --emerald-700: #065f46;
+      --emerald-100: #d1fae5;
+      --rose-700: #9f1239;
+      --rose-100: #ffe4e6;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(6, 63, 69, 0.08);
+      --shadow-md: 0 6px 18px rgba(6, 63, 69, 0.10);
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--sand-100);
+      color: var(--slate-900);
+      line-height: 1.45;
+    }
+
+    body {
+      padding-bottom: 64px;
+    }
+
+    /* ==========================================================================
+       HEADER & ACTION TOOLBAR
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--teal-900) 0%, var(--teal-700) 60%, var(--teal-600) 100%);
+      color: var(--white);
+      padding: calc(env(safe-area-inset-top, 12px) + 18px) 20px 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .app-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      min-height: 40px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-save {
+      background: var(--coral-500);
+      color: var(--white);
+      box-shadow: 0 3px 10px rgba(217, 93, 57, 0.35);
+    }
+
+    .btn-save:hover {
+      background: var(--coral-600);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-primary {
+      background: var(--teal-800);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-900);
+    }
+
+    .btn-danger-soft {
+      background: var(--rose-100);
+      color: var(--rose-700);
+      padding: 7px 11px;
+      min-height: 34px;
+      font-size: 0.8rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(6, 63, 69, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      flex-shrink: 0;
+    }
+
+    .status-dot.unsaved {
+      background: #fbbf24;
+    }
+
+    .status-dot.error {
+      background: #f87171;
+    }
+
+    /* ==========================================================================
+       STICKY NAVIGATION TABS
+       ========================================================================== */
+    .nav-tabs-wrap {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-tabs {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: var(--sand-200);
+      color: var(--slate-700);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--teal-800);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(11, 93, 102, 0.25);
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT & CARDS
+       ========================================================================== */
+    .container {
+      max-width: 1160px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--teal-900);
+    }
+
+    .section-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--slate-500);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+    }
+
+    .kpi-value {
+      margin-top: 4px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--teal-900);
+    }
+
+    .kpi-note {
+      margin-top: 3px;
+      font-size: 0.8rem;
+      color: var(--slate-500);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-highlight {
+      border-left: 4px solid var(--teal-600);
+    }
+
+    .card-coral {
+      border-left: 4px solid var(--coral-500);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .form-grid-wide {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 14px;
+    }
+
+    .field-span-full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid,
+      .form-grid-wide {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      font-family: inherit;
+      color: var(--slate-900);
+      background: var(--white);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3px var(--teal-100);
+    }
+
+    textarea {
+      min-height: 44px;
+      overflow: hidden;
+      resize: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    textarea.auto-expand {
+      display: block;
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .checklist-checkbox {
+      width: 22px;
+      height: 22px;
+      margin-top: 24px;
+      accent-color: var(--teal-700);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .is-checked {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .tag-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--teal-100);
+      color: var(--teal-900);
+    }
+
+    .tag-coral {
+      background: var(--coral-100);
+      color: var(--coral-600);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .budget-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      background: linear-gradient(135deg, var(--teal-50), var(--emerald-100));
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .budget-stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--emerald-700);
+    }
+
+    .budget-stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--teal-900);
+      margin-top: 2px;
+    }
+
+    /* Inline Message Banner / Modal Replacement (No alert/confirm) */
+    .toast-bar {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--teal-900);
+      color: var(--white);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .confirm-inline {
+      background: var(--gold-100);
+      border: 1px solid #f59e0b;
+      color: var(--slate-900);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .confirm-inline.show {
+      display: flex;
+    }
+
+    @media print {
+      .toolbar, .nav-tabs-wrap, .btn, .toast-bar, .confirm-inline {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 24px;
+      }
+      body {
+        background: #fff;
+        padding-bottom: 0;
+      }
+      .card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER & PERSISTENCE TOOLBAR -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div>
+          <div class="brand-badge">Saint Lucia • Masked Privacy Edition</div>
+          <h1 class="app-title">Saint Lucia Honeymoon Trip Planner</h1>
+          <p class="app-subtitle">Sandals La Toc • Fri, Jan 8 – Sun, Jan 17, 2027 • Traveler 1 &amp; Traveler 2</p>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" class="btn btn-save" id="btnSaveProgress">Save Progress</button>
+          <button type="button" class="btn btn-glass" id="btnExportJson">Export JSON</button>
+          <label class="btn btn-glass" for="fileImportJson">Import JSON</label>
+          <input type="file" id="fileImportJson" accept=".json,application/json" hidden />
+          <button type="button" class="btn btn-glass" id="btnResetPrompt">Reset Default</button>
+          <button type="button" class="btn btn-glass" onclick="window.print()">Print / PDF</button>
+          <div class="status-pill" id="saveStatusPill" role="status" aria-live="polite">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="saveStatusText">Initializing storage...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION TABS -->
+  <nav class="nav-tabs-wrap" aria-label="Planner Sections">
+    <div class="nav-tabs" id="navTabs">
+      <button type="button" class="tab-btn active" data-target="panel-overview">Overview &amp; Flights</button>
+      <button type="button" class="tab-btn" data-target="panel-itinerary">10-Day Itinerary</button>
+      <button type="button" class="tab-btn" data-target="panel-excursions">Excursions &amp; Resort</button>
+      <button type="button" class="tab-btn" data-target="panel-packing">Packing &amp; Documents</button>
+      <button type="button" class="tab-btn" data-target="panel-budget">Budget Tracker</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="container">
+
+    <!-- INLINE CONFIRMATION BANNER (Replaces window.confirm) -->
+    <div class="confirm-inline" id="resetConfirmBanner">
+      <span><strong>Reset Planner?</strong> This will restore the original masked template and overwrite saved changes.</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-danger-soft" id="btnConfirmReset">Yes, Reset to Masked Default</button>
+        <button type="button" class="btn btn-primary" id="btnCancelReset" style="padding:7px 12px; min-height:34px; font-size:0.8rem;">Cancel</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: OVERVIEW, RESORT, FLIGHTS & TRANSFERS -->
+    <section class="tab-panel active" id="panel-overview">
+      <div class="kpi-grid" id="overviewKpis"></div>
+
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Resort &amp; Traveler Profile (Masked)</h2>
+          <p class="section-sub">Click any field to edit inline; click Save Progress anytime to verify storage.</p>
+        </div>
+      </div>
+      <div class="card card-highlight" id="resortProfileCard"></div>
+
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Flight Segments (MCI &rarr; MIA &rarr; UVF &amp; Return)</h2>
+          <p class="section-sub">Flight numbers, confirmation codes, and seat assignments are masked.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="addRecord('flights')">+ Add Flight Leg</button>
+      </div>
+      <div id="flightsList"></div>
+
+      <div class="section-header" style="margin-top:22px;">
+        <div>
+          <h2 class="section-title">Island Transfers &amp; Helicopter Luggage Rules</h2>
+          <p class="section-sub">1 backpack + 1 carry-on under 40 lbs each on helicopter; large suitcase shuttled separately.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="addRecord('transfers')">+ Add Transfer</button>
+      </div>
+      <div id="transfersList"></div>
+    </section>
+
+    <!-- TAB 2: 10-DAY ITINERARY -->
+    <section class="tab-panel" id="panel-itinerary">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">10-Day Honeymoon Itinerary (Fri, Jan 8 – Sun, Jan 17, 2027)</h2>
+          <p class="section-sub">Balanced beach recovery days, half-day low-hike excursions, sister resort visits, and sunset sail.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="addRecord('itinerary')">+ Add Day</button>
+      </div>
+      <div id="itineraryList"></div>
+    </section>
+
+    <!-- TAB 3: EXCURSIONS & RESORT ACTIVITIES -->
+    <section class="tab-panel" id="panel-excursions">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Excursions &amp; On-Site Water Sports</h2>
+          <p class="section-sub">Low-hike Pitons &amp; Sulphur Springs mud baths, coastal snorkel cruise, sunset sail, and Sandals water sports.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="addRecord('excursions')">+ Add Excursion</button>
+      </div>
+      <div id="excursionsList"></div>
+    </section>
+
+    <!-- TAB 4: PACKING CHECKLIST & PRE-ARRIVAL DOCUMENTS -->
+    <section class="tab-panel" id="panel-packing">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Pre-Arrival Documents &amp; Health Checklist</h2>
+          <p class="section-sub">Sensitive prescription and confirmation details are masked with clean placeholders.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="addRecord('documents')">+ Add Document Task</button>
+      </div>
+      <div id="documentsList"></div>
+
+      <div class="section-header" style="margin-top:24px;">
+        <div>
+          <h2 class="section-title">Categorized Packing Checklist</h2>
+          <p class="section-sub">Organized by Helicopter Carry-On/Backpack (&lt;40 lbs) vs. Shuttled Suitcase.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="addRecord('packing')">+ Add Packing Item</button>
+      </div>
+      <div id="packingList"></div>
+    </section>
+
+    <!-- TAB 5: EXTRA SPENDING BUDGET TRACKER -->
+    <section class="tab-panel" id="panel-budget">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Extra Spending Budget Tracker</h2>
+          <p class="section-sub">Edit estimated or actual USD figures to see live totals and remaining buffer.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="addRecord('budget')">+ Add Expense Line</button>
+      </div>
+      <div class="budget-banner" id="budgetSummaryBanner"></div>
+      <div id="budgetList"></div>
+    </section>
+
+  </main>
+
+  <!-- NON-INTRUSIVE TOAST NOTIFICATION -->
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite">
+    <span id="toastMessage">Saved</span>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. DEFAULT MASKED PLANNER STATE
+       ========================================================================== */
+    const DEFAULT_PLANNER_STATE = {
+      profile: {
+        travelers: "Traveler 1 & Traveler 2",
+        dates: "Fri, Jan 8, 2027 – Sun, Jan 17, 2027 (10 Days / 9 Nights)",
+        resortName: "Sandals Regency La Toc (Saint Lucia)",
+        bookingNumber: "[MASKED-BOOKING]",
+        confirmationCode: "[CONF-CODE]",
+        suiteType: "Oceanview Suite with Balcony Tranquility Soaking Tub & Private Butler Service",
+        specialNotes: "Honeymoon package applied; no dietary restrictions; weekly Friday maintenance medication ([MASKED-RX-ITEM]) kept in carry-on cooler."
+      },
+      flights: [
+        {
+          id: "fl-1",
+          legLabel: "Outbound Leg 1 — Fri, Jan 8, 2027",
+          flightNumber: "[AA-OUT-1]",
+          confirmation: "[CONF-CODE]",
+          route: "MCI -> MIA",
+          timing: "Depart 5:00 AM CT -> Arrive 9:17 AM ET",
+          seats: "[MASKED-SEATS-1]",
+          notes: "~48 min layover in MIA — move promptly to connecting gate."
+        },
+        {
+          id: "fl-2",
+          legLabel: "Outbound Leg 2 — Fri, Jan 8, 2027",
+          flightNumber: "[AA-OUT-2]",
+          confirmation: "[CONF-CODE]",
+          route: "MIA -> UVF",
+          timing: "Depart 10:05 AM ET -> Arrive 2:46 PM AT",
+          seats: "[MASKED-SEATS-2]",
+          notes: "Keep [MASKED-RX-ITEM], passports, swimwear & Day 1 evening outfit in carry-on."
+        },
+        {
+          id: "fl-3",
+          legLabel: "Return Leg 1 — Sun, Jan 17, 2027",
+          flightNumber: "[AA-RET-1]",
+          confirmation: "[CONF-CODE]",
+          route: "UVF -> MIA",
+          timing: "Depart 4:38 PM AT -> Arrive 7:45 PM ET",
+          seats: "[MASKED-SEATS-3]",
+          notes: "Clear US Customs/Immigration in MIA (~1h 40m layover; use MPC / Global Entry)."
+        },
+        {
+          id: "fl-4",
+          legLabel: "Return Leg 2 — Sun, Jan 17, 2027",
+          flightNumber: "[AA-RET-2]",
+          confirmation: "[CONF-CODE]",
+          route: "MIA -> MCI",
+          timing: "Depart 9:25 PM ET -> Arrive 11:59 PM CT",
+          seats: "[MASKED-SEATS-4]",
+          notes: "Final leg home to Kansas City (MCI)."
+        }
+      ],
+      transfers: [
+        {
+          id: "tr-1",
+          legLabel: "Arrival Transfer — Fri, Jan 8, 2027",
+          route: "UVF Airport -> Sandals La Toc",
+          mode: "Helicopter Transfer ([CONF-CODE])",
+          notes: "STRICT LIMIT: 1 backpack + 1 carry-on under 40 lbs each; large suitcase shuttled separately to resort. Weather backup: Sandals resort shuttle."
+        },
+        {
+          id: "tr-2",
+          legLabel: "Departure Transfer — Sun, Jan 17, 2027",
+          route: "Sandals La Toc -> UVF Airport",
+          mode: "Complimentary Sandals Resort Shuttle",
+          notes: "Confirm exact pickup time with butler on-site for 4:38 PM AT departure (allow ~1–1.5 hrs coastal drive)."
+        }
+      ],
+      itinerary: [
+        {
+          id: "it-1",
+          dayDate: "Day 1 — Fri, Jan 8, 2027",
+          pacing: "Arrival & Helicopter Transfer",
+          dayPlan: "Depart MCI 5:00 AM CT ([AA-OUT-1]), connect in MIA, arrive UVF 2:46 PM AT ([AA-OUT-2]). Scenic helicopter transfer to Sandals La Toc.",
+          eveningPlan: "Check into Oceanview Suite with balcony tub & butler service; unpack carry-on; relaxed first dinner.",
+          notes: "Friday Dose #1 ([MASKED-RX-ITEM]) — keep in carry-on (<40 lbs)."
+        },
+        {
+          id: "it-2",
+          dayDate: "Day 2 — Sat, Jan 9, 2027",
+          pacing: "Pure Beach & Recovery",
+          dayPlan: "Unpack shuttled suitcase, slow beach/pool lounging, and private balcony tub soak.",
+          eveningPlan: "Easy romantic dinner at Sandals La Toc.",
+          notes: "Low-key recovery after early outbound travel day."
+        },
+        {
+          id: "it-3",
+          dayDate: "Day 3 — Sun, Jan 10, 2027",
+          pacing: "Mixed / Sister Resort Visit",
+          dayPlan: "Morning beach/pool at La Toc; afternoon visit to nearby Sandals Halcyon or Grande St. Lucian.",
+          eveningPlan: "Resort dinner & evening entertainment.",
+          notes: "Verify complimentary Sandals exchange shuttle times with butler."
+        },
+        {
+          id: "it-4",
+          dayDate: "Day 4 — Mon, Jan 11, 2027",
+          pacing: "Excursion #1 (Half-Day Low-Hike)",
+          dayPlan: "Scenic Pitons views (boat or overlook) & Sulphur Springs volcanic mud baths.",
+          eveningPlan: "Low-key afternoon recovery at resort & unhurried dinner.",
+          notes: "Pack dark/older swimsuit, water shoes, dry bag, reef-safe sunscreen & bug spray."
+        },
+        {
+          id: "it-5",
+          dayDate: "Day 5 — Tue, Jan 12, 2027",
+          pacing: "Mixed + Honeymoon Sunset Sail",
+          dayPlan: "Leisurely resort morning/afternoon & balcony tub relaxation.",
+          eveningPlan: "Catamaran Honeymoon Sunset Sail + special romantic dinner.",
+          notes: "Take motion sickness medicine beforehand if needed."
+        },
+        {
+          id: "it-6",
+          dayDate: "Day 6 — Wed, Jan 13, 2027",
+          pacing: "Pure Beach & Water Sports",
+          dayPlan: "Zero-agenda beach day, included resort snorkeling, kayaks, or paddleboards.",
+          eveningPlan: "Romantic honeymoon dinner.",
+          notes: "Reapply broad-spectrum SPF 50+ sunscreen frequently."
+        },
+        {
+          id: "it-7",
+          dayDate: "Day 7 — Thu, Jan 14, 2027",
+          pacing: "Excursion #2 (Half-Day Snorkel)",
+          dayPlan: "Half-day guided coastal Snorkel Cruise along Saint Lucia's west coast.",
+          eveningPlan: "Low-key afternoon recovery & evening dining.",
+          notes: "Bring dry bag, UPF 50+ sun shirt & polarized sunglasses with strap."
+        },
+        {
+          id: "it-8",
+          dayDate: "Day 8 — Fri, Jan 15, 2027",
+          pacing: "Mixed / Sister Resort or Spa",
+          dayPlan: "Visit second nearby Sandals property or enjoy Red Lane Spa / included scuba.",
+          eveningPlan: "Romantic dinner.",
+          notes: "Friday Dose #2 ([MASKED-RX-ITEM]); confirm Jan 17 airport shuttle pickup time."
+        },
+        {
+          id: "it-9",
+          dayDate: "Day 9 — Sat, Jan 16, 2027",
+          pacing: "Honeymoon Finale & Pack Prep",
+          dayPlan: "Favorite La Toc beach/pool spots, balcony tub & evening suitcase packing.",
+          eveningPlan: "Celebratory final honeymoon dinner.",
+          notes: "Confirm carry-on (<40 lbs) vs. checked suitcase split for return flights."
+        },
+        {
+          id: "it-10",
+          dayDate: "Day 10 — Sun, Jan 17, 2027",
+          pacing: "Departure Day",
+          dayPlan: "Breakfast & resort check-out; Sandals shuttle to UVF Airport.",
+          eveningPlan: "[AA-RET-1] (4:38 PM AT) -> MIA (7:45 PM ET) -> [AA-RET-2] (9:25 PM ET) -> MCI (11:59 PM CT).",
+          notes: "Keep passports & customs details accessible for MIA entry."
+        }
+      ],
+      excursions: [
+        {
+          id: "ex-1",
+          name: "Scenic Pitons & Sulphur Springs Mud Baths",
+          pacing: "Half-day, low-hike (boat or scenic drive + mineral mud soak)",
+          bookingStatus: "Planned (Book via Butler / Island Routes)",
+          gear: "Dark swimsuit, water shoes, dry bag, towel, bug spray, motion sickness meds"
+        },
+        {
+          id: "ex-2",
+          name: "Coastal Snorkel Cruise",
+          pacing: "Half-day boat tour with low-key afternoon resort recovery",
+          bookingStatus: "Planned (Reserve early for January peak season)",
+          gear: "Dry bag, UPF 50+ rash guard, reef-safe sunscreen, chin-strap hat"
+        },
+        {
+          id: "ex-3",
+          name: "Honeymoon Sunset Sail",
+          pacing: "Evening catamaran sail paired with romantic dinner",
+          bookingStatus: "Planned (Target Tue, Jan 12)",
+          gear: "Resort casual/evening outfit, light layer, dry phone pouch"
+        },
+        {
+          id: "ex-4",
+          name: "Included Sandals Water Sports & Scuba",
+          pacing: "Flexible on-site snorkeling, kayaks, Hobie Cats, or certified scuba",
+          bookingStatus: "Included at Resort",
+          gear: "Scuba cert card & personal mask/computer (mind 40 lb helicopter limit)"
+        }
+      ],
+      documents: [
+        {
+          id: "doc-1",
+          done: true,
+          task: "Valid Passports — Traveler 1 & Traveler 2",
+          deadline: "Verified Before Jan 8",
+          details: "Confirm 6-month validity window & store offline copies securely."
+        },
+        {
+          id: "doc-2",
+          done: false,
+          task: "Saint Lucia Online Immigration & Customs Form",
+          deadline: "24–72 hrs before Jan 8",
+          details: "Submit official pre-arrival entry form & save confirmation QR code offline."
+        },
+        {
+          id: "doc-3",
+          done: true,
+          task: "Sandals La Toc Resort Confirmation ([MASKED-BOOKING])",
+          deadline: "Confirmed",
+          details: "Oceanview Suite w/ balcony tub, private butler service & honeymoon package."
+        },
+        {
+          id: "doc-4",
+          done: true,
+          task: "Flight & Helicopter Confirmations ([CONF-CODE])",
+          deadline: "Confirmed",
+          details: "[AA-OUT-1], [AA-OUT-2], [AA-RET-1], [AA-RET-2] + UVF Helicopter (<40 lbs carry-on/backpack)."
+        },
+        {
+          id: "doc-5",
+          done: false,
+          task: "Travel Insurance Policy ([MASKED-POLICY])",
+          deadline: "ASAP Before Trip",
+          details: "Covers trip delay/cancellation (48m MIA connection), medical & evacuation."
+        },
+        {
+          id: "doc-6",
+          done: false,
+          task: "Prescription & Physician Travel Note ([MASKED-RX-ITEM])",
+          deadline: "Before Jan 8",
+          details: "Original Rx label + doctor letter for Fri, Jan 8 & Fri, Jan 15 doses + travel cooler."
+        }
+      ],
+      packing: [
+        {
+          id: "pk-1",
+          packed: false,
+          item: "Weekly Friday Medication ([MASKED-RX-ITEM]) + Insulated Travel Cooler",
+          category: "Health & Medications",
+          bag: "Helicopter Carry-On/Backpack (<40 lbs)",
+          notes: "NEVER check or shuttle; keep in carry-on with Rx documentation."
+        },
+        {
+          id: "pk-2",
+          packed: false,
+          item: "Motion Sickness Meds, Daily Meds & Mini First-Aid Kit",
+          category: "Health & Medications",
+          bag: "Helicopter Carry-On/Backpack (<40 lbs)",
+          notes: "Essential for catamaran sails, snorkel boats & coastal roads."
+        },
+        {
+          id: "pk-3",
+          packed: false,
+          item: "Reef-Safe Broad-Spectrum SPF 50+ Sunscreen & Aloe After-Sun",
+          category: "Health & Medications",
+          bag: "Both (Split Pack)",
+          notes: "Travel size in carry-on; full bottles in shuttled suitcase."
+        },
+        {
+          id: "pk-4",
+          packed: false,
+          item: "Swimwear (3–4 each, incl. 1 dark/older suit for Sulphur Springs mud)",
+          category: "Clothing & Sun Protection",
+          bag: "Both (Split Pack)",
+          notes: "Pack 1 swimsuit in carry-on for Day 1 arrival."
+        },
+        {
+          id: "pk-5",
+          packed: false,
+          item: "UPF 50+ Sun Shirts / Rash Guards (2–3 each) & Chin-Strap Sun Hats",
+          category: "Clothing & Sun Protection",
+          bag: "Both (Split Pack)",
+          notes: "High UV protection for boat tours and beach days."
+        },
+        {
+          id: "pk-6",
+          packed: false,
+          item: "Resort Casual & Evening Dinner Outfits (3–4 each) + All-White Outfit",
+          category: "Clothing & Sun Protection",
+          bag: "Both (Split Pack)",
+          notes: "Pack 1 Day 1 dinner outfit in carry-on; long pants/collared shirts for upscale dining."
+        },
+        {
+          id: "pk-7",
+          packed: false,
+          item: "Water Shoes, Pool Slides, Walking Sandals & Evening Footwear",
+          category: "Footwear & Gear",
+          bag: "Shuttled Suitcase",
+          notes: "Water shoes needed for mud baths and rocky coves."
+        },
+        {
+          id: "pk-8",
+          packed: false,
+          item: "Dry Bags (1–2), Waterproof Phone Pouches & Insulated Tumblers (2)",
+          category: "Footwear & Gear",
+          bag: "Shuttled Suitcase",
+          notes: "Pack tumblers in shuttled bag to save helicopter weight."
+        },
+        {
+          id: "pk-9",
+          packed: false,
+          item: "Chargers, Power Bank, Small USD Cash (Tips) & No-FX Credit Cards",
+          category: "Electronics & Money",
+          bag: "Helicopter Carry-On/Backpack (<40 lbs)",
+          notes: "Lithium power banks must stay in carry-on; small USD bills for butler & drivers."
+        }
+      ],
+      budget: [
+        {
+          id: "bg-1",
+          category: "Guided Excursions (Pitons/Mud Baths, Snorkel Cruise, Sunset Sail)",
+          estimated: 750,
+          actual: 0,
+          method: "No-FX Credit Card",
+          notes: "Half-day guided tours & sunset sail for Traveler 1 & Traveler 2."
+        },
+        {
+          id: "bg-2",
+          category: "Travel Insurance Policy",
+          estimated: 220,
+          actual: 0,
+          method: "Credit Card",
+          notes: "Trip delay/cancellation, medical & evacuation coverage."
+        },
+        {
+          id: "bg-3",
+          category: "Butler, Shuttle Driver & Tour Guide Gratuities",
+          estimated: 350,
+          actual: 0,
+          method: "Cash (USD)",
+          notes: "Sandals general staff are no-tipping; cash is customary for butlers & drivers."
+        },
+        {
+          id: "bg-4",
+          category: "Optional Red Lane Spa / Couples Massage",
+          estimated: 350,
+          actual: 0,
+          method: "Room Charge / Card",
+          notes: "Optional on-site spa treatment."
+        },
+        {
+          id: "bg-5",
+          category: "Optional Candlelight Dinner Upgrade / Resort Photos",
+          estimated: 200,
+          actual: 0,
+          method: "Room Charge / Card",
+          notes: "Optional honeymoon photo package or private beach dinner."
+        },
+        {
+          id: "bg-6",
+          category: "Airport Meals & Miami Layover Snacks (MCI / MIA)",
+          estimated: 120,
+          actual: 0,
+          method: "Credit Card",
+          notes: "Outbound Jan 8 & Return Jan 17 airport meals."
+        },
+        {
+          id: "bg-7",
+          category: "Souvenirs, Local Crafts & Contingency Buffer",
+          estimated: 310,
+          actual: 0,
+          method: "Card / Cash",
+          notes: "Local keepsakes and unexpected travel incidentals."
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       2. DUAL-STORAGE ENGINE (localStorage + IndexedDB + Lifecycle Persistence)
+       ========================================================================== */
+    const STORAGE_KEY = "stLuciaHoneymoonMasked_v1";
+    const IDB_NAME = "StLuciaMaskedPlannerDB";
+    const IDB_STORE = "plannerSnapshots";
+
+    let plannerState = cloneData(DEFAULT_PLANNER_STATE);
+    let autoSaveTimeout = null;
+    let toastTimeout = null;
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(message) {
+      const bar = document.getElementById("toastBar");
+      const msgEl = document.getElementById("toastMessage");
+      if (!bar || !msgEl) return;
+      msgEl.textContent = message;
+      bar.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        bar.classList.remove("show");
+      }, 2800);
+    }
+
+    function updateStatusIndicator(text, mode = "saved") {
+      const textEl = document.getElementById("saveStatusText");
+      const dotEl = document.getElementById("statusDot");
+      if (textEl) textEl.textContent = text;
+      if (dotEl) {
+        dotEl.className = "status-dot";
+        if (mode === "unsaved") dotEl.classList.add("unsaved");
+        if (mode === "error") dotEl.classList.add("error");
+      }
+    }
+
+    function openIndexedDB() {
+      return new Promise((resolve, reject) => {
+        try {
+          if (!("indexedDB" in window)) {
+            return reject(new Error("IndexedDB unavailable"));
+          }
+          const request = indexedDB.open(IDB_NAME, 1);
+          request.onupgradeneeded = () => {
+            const db = request.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error || new Error("IndexedDB open error"));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function writeLocalStorage(serialized) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, serialized);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function readLocalStorage() {
+      try {
+        return window.localStorage.getItem(STORAGE_KEY);
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function writeIndexedDB(serialized) {
+      try {
+        const db = await openIndexedDB();
+        return await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).put(serialized, STORAGE_KEY);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+            tx.onabort = () => resolve(false);
+          } catch (innerErr) {
+            resolve(false);
+          }
+        });
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function readIndexedDB() {
+      try {
+        const db = await openIndexedDB();
+        return await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, "readonly");
+            const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (innerErr) {
+            resolve(null);
+          }
+        });
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function validateStateSchema(candidate) {
+      if (!candidate || typeof candidate !== "object") return false;
+      const arrays = ["flights", "transfers", "itinerary", "excursions", "documents", "packing", "budget"];
+      return arrays.every((key) => Array.isArray(candidate[key])) && typeof candidate.profile === "object";
+    }
+
+    async function savePlannerProgress(isManualClick = false) {
+      if (autoSaveTimeout) {
+        clearTimeout(autoSaveTimeout);
+        autoSaveTimeout = null;
+      }
+
+      const serialized = JSON.stringify(plannerState);
+      const localSuccess = writeLocalStorage(serialized);
+      const idbSuccess = await writeIndexedDB(serialized);
+
+      const timeStr = new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+
+      if (localSuccess && idbSuccess) {
+        const label = isManualClick ? `Saved at ${timeStr}` : `Auto-saved ${timeStr}`;
+        updateStatusIndicator(label, "saved");
+        if (isManualClick) showToast(`Progress saved to localStorage & IndexedDB (${timeStr})`);
+      } else if (localSuccess || idbSuccess) {
+        const backend = localSuccess ? "localStorage" : "IndexedDB";
+        const label = isManualClick ? `Saved (${backend}) at ${timeStr}` : `Auto-saved (${backend})`;
+        updateStatusIndicator(label, "saved");
+        if (isManualClick) showToast(`Progress saved via ${backend} (${timeStr})`);
+      } else {
+        updateStatusIndicator("Sandbox storage blocked — Export JSON", "error");
+        if (isManualClick) showToast("Browser storage restricted in this preview — use Export JSON to save a file.");
+      }
+    }
+
+    function queueAutoSave() {
+      updateStatusIndicator("Unsaved changes...", "unsaved");
+      clearTimeout(autoSaveTimeout);
+      autoSaveTimeout = setTimeout(() => {
+        savePlannerProgress(false);
+      }, 450);
+    }
+
+    async function initializePlannerStorage() {
+      try {
+        if (navigator.storage && navigator.storage.persist) {
+          await navigator.storage.persist();
+        }
+      } catch (_) {}
+
+      let restored = null;
+      let sourceNote = "";
+
+      const lsRaw = readLocalStorage();
+      if (lsRaw) {
+        try {
+          const parsed = JSON.parse(lsRaw);
+          if (validateStateSchema(parsed)) {
+            restored = parsed;
+            sourceNote = "Loaded from localStorage";
+          }
+        } catch (_) {}
+      }
+
+      if (!restored) {
+        const idbRaw = await readIndexedDB();
+        if (idbRaw) {
+          try {
+            const parsed = typeof idbRaw === "string" ? JSON.parse(idbRaw) : idbRaw;
+            if (validateStateSchema(parsed)) {
+              restored = parsed;
+              writeLocalStorage(JSON.stringify(restored));
+              sourceNote = "Restored from IndexedDB";
+            }
+          } catch (_) {}
+        }
+      }
+
+      if (restored) {
+        plannerState = restored;
+        updateStatusIndicator(sourceNote, "saved");
+      } else {
+        await savePlannerProgress(false);
+        updateStatusIndicator("Ready (Masked Default)", "saved");
+      }
+
+      renderAllSections();
+    }
+
+    /* ==========================================================================
+       3. STATE MUTATION HELPERS
+       ========================================================================== */
+    function updateProfileField(field, value) {
+      plannerState.profile[field] = value;
+      queueAutoSave();
+      renderOverviewKpis();
+    }
+
+    function updateArrayField(collection, index, field, value, shouldRerender = false) {
+      if (!plannerState[collection] || !plannerState[collection][index]) return;
+      plannerState[collection][index][field] = value;
+      queueAutoSave();
+      if (shouldRerender) {
+        renderAllSections();
+      }
+    }
+
+    function addRecord(collection) {
+      const uid = collection.slice(0, 2) + "-" + Date.now();
+      const templates = {
+        flights: {
+          id: uid,
+          legLabel: "New Flight Segment",
+          flightNumber: "[AA-NEW]",
+          confirmation: "[CONF-CODE]",
+          route: "AAA -> BBB",
+          timing: "TBD",
+          seats: "[MASKED-SEATS]",
+          notes: ""
+        },
+        transfers: {
+          id: uid,
+          legLabel: "New Transfer",
+          route: "Origin -> Destination",
+          mode: "Shuttle / Helicopter",
+          notes: ""
+        },
+        itinerary: {
+          id: uid,
+          dayDate: "New Day",
+          pacing: "Flexible",
+          dayPlan: "",
+          eveningPlan: "",
+          notes: ""
+        },
+        excursions: {
+          id: uid,
+          name: "New Excursion",
+          pacing: "Half-Day",
+          bookingStatus: "Planned",
+          gear: ""
+        },
+        documents: {
+          id: uid,
+          done: false,
+          task: "New Pre-Arrival Task",
+          deadline: "Before Jan 8",
+          details: ""
+        },
+        packing: {
+          id: uid,
+          packed: false,
+          item: "New Packing Item",
+          category: "General",
+          bag: "Shuttled Suitcase",
+          notes: ""
+        },
+        budget: {
+          id: uid,
+          category: "New Expense Category",
+          estimated: 0,
+          actual: 0,
+          method: "Credit Card",
+          notes: ""
+        }
+      };
+
+      if (templates[collection]) {
+        plannerState[collection].push(templates[collection]);
+        queueAutoSave();
+        renderAllSections();
+        showToast("Added new entry");
+      }
+    }
+
+    function removeRecord(collection, index) {
+      if (!plannerState[collection]) return;
+      plannerState[collection].splice(index, 1);
+      queueAutoSave();
+      renderAllSections();
+      showToast("Entry removed");
+    }
+
+    /* ==========================================================================
+       4. UI RENDERING FUNCTIONS
+       ========================================================================== */
+    function renderOverviewKpis() {
+      const packedDone = plannerState.packing.filter((p) => p.packed).length;
+      const docsDone = plannerState.documents.filter((d) => d.done).length;
+      const totalEst = plannerState.budget.reduce((acc, b) => acc + (Number(b.estimated) || 0), 0);
+
+      const el = document.getElementById("overviewKpis");
+      el.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Travel Dates</div>
+          <div class="kpi-value">Jan 8 – Jan 17, 2027</div>
+          <div class="kpi-note">10 Days / 9 Nights • Saint Lucia</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Resort &amp; Booking</div>
+          <div class="kpi-value">${escapeHtml(plannerState.profile.bookingNumber)}</div>
+          <div class="kpi-note">${escapeHtml(plannerState.profile.resortName)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Checklist Readiness</div>
+          <div class="kpi-value">${docsDone}/${plannerState.documents.length} Docs • ${packedDone}/${plannerState.packing.length} Packed</div>
+          <div class="kpi-note">Helicopter carry-on limit: &lt;40 lbs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Extra Spending Plan</div>
+          <div class="kpi-value">$${totalEst.toLocaleString()}</div>
+          <div class="kpi-note">Estimated excursions, tips &amp; extras</div>
+        </div>
+      `;
+    }
+
+    function renderResortProfile() {
+      const p = plannerState.profile;
+      const el = document.getElementById("resortProfileCard");
+      el.innerHTML = `
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label">Travelers (Masked)</label>
+            <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateProfileField('travelers', this.value)">${escapeHtml(p.travelers)}</textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Trip Window</label>
+            <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateProfileField('dates', this.value)">${escapeHtml(p.dates)}</textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Resort Property</label>
+            <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateProfileField('resortName', this.value)">${escapeHtml(p.resortName)}</textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Booking Number (Masked)</label>
+            <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateProfileField('bookingNumber', this.value)">${escapeHtml(p.bookingNumber)}</textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Confirmation Code (Masked)</label>
+            <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateProfileField('confirmationCode', this.value)">${escapeHtml(p.confirmationCode)}</textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Suite Category</label>
+            <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateProfileField('suiteType', this.value)">${escapeHtml(p.suiteType)}</textarea>
+          </div>
+        </div>
+        <div class="field-group" style="margin-top:12px;">
+          <label class="field-label">Honeymoon &amp; Medical Notes (Masked)</label>
+          <textarea rows="2" class="auto-expand" oninput="handleAutoExpand(this); updateProfileField('specialNotes', this.value)">${escapeHtml(p.specialNotes)}</textarea>
+        </div>
+      `;
+    }
+
+    function renderFlightsAndTransfers() {
+      const flightsEl = document.getElementById("flightsList");
+      flightsEl.innerHTML = plannerState.flights.map((f, idx) => `
+        <div class="card card-highlight">
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label">Segment &amp; Date</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('flights', ${idx}, 'legLabel', this.value)">${escapeHtml(f.legLabel)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Flight # (Masked)</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('flights', ${idx}, 'flightNumber', this.value)">${escapeHtml(f.flightNumber)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Route</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('flights', ${idx}, 'route', this.value)">${escapeHtml(f.route)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Schedule</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('flights', ${idx}, 'timing', this.value)">${escapeHtml(f.timing)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Confirmation / Seats (Masked)</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('flights', ${idx}, 'seats', this.value)">${escapeHtml(f.seats)}</textarea>
+            </div>
+            <div class="field-group field-span-full">
+              <label class="field-label">Connection &amp; Carry-On Notes</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('flights', ${idx}, 'notes', this.value)">${escapeHtml(f.notes)}</textarea>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="tag-badge">${escapeHtml(f.flightNumber)} • ${escapeHtml(f.route)}</span>
+            <button type="button" class="btn btn-danger-soft" onclick="removeRecord('flights', ${idx})">Remove</button>
+          </div>
+        </div>
+      `).join("");
+
+      const transfersEl = document.getElementById("transfersList");
+      transfersEl.innerHTML = plannerState.transfers.map((t, idx) => `
+        <div class="card card-coral">
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label">Transfer Leg</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('transfers', ${idx}, 'legLabel', this.value)">${escapeHtml(t.legLabel)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Route</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('transfers', ${idx}, 'route', this.value)">${escapeHtml(t.route)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Mode &amp; Code</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('transfers', ${idx}, 'mode', this.value)">${escapeHtml(t.mode)}</textarea>
+            </div>
+          </div>
+          <div class="field-group" style="margin-top:12px;">
+            <label class="field-label">Luggage &amp; Weather Backup Rules</label>
+            <textarea rows="2" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('transfers', ${idx}, 'notes', this.value)">${escapeHtml(t.notes)}</textarea>
+          </div>
+          <div class="card-footer">
+            <span class="tag-badge tag-coral">${escapeHtml(t.mode)}</span>
+            <button type="button" class="btn btn-danger-soft" onclick="removeRecord('transfers', ${idx})">Remove</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderItinerary() {
+      const el = document.getElementById("itineraryList");
+      el.innerHTML = plannerState.itinerary.map((day, idx) => `
+        <div class="card card-highlight">
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label">Day &amp; Date</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('itinerary', ${idx}, 'dayDate', this.value)">${escapeHtml(day.dayDate)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Pacing Style</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('itinerary', ${idx}, 'pacing', this.value)">${escapeHtml(day.pacing)}</textarea>
+            </div>
+          </div>
+          <div class="form-grid-wide" style="margin-top:12px;">
+            <div class="field-group">
+              <label class="field-label">Daytime Plan</label>
+              <textarea rows="2" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('itinerary', ${idx}, 'dayPlan', this.value)">${escapeHtml(day.dayPlan)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Evening &amp; Dining Plan</label>
+              <textarea rows="2" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('itinerary', ${idx}, 'eveningPlan', this.value)">${escapeHtml(day.eveningPlan)}</textarea>
+            </div>
+          </div>
+          <div class="field-group" style="margin-top:12px;">
+            <label class="field-label">Reminders &amp; Medication Notes</label>
+            <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('itinerary', ${idx}, 'notes', this.value)">${escapeHtml(day.notes)}</textarea>
+          </div>
+          <div class="card-footer">
+            <span class="tag-badge">${escapeHtml(day.pacing)}</span>
+            <button type="button" class="btn btn-danger-soft" onclick="removeRecord('itinerary', ${idx})">Remove Day</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderExcursions() {
+      const el = document.getElementById("excursionsList");
+      el.innerHTML = plannerState.excursions.map((ex, idx) => `
+        <div class="card card-highlight">
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label">Excursion / Experience</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('excursions', ${idx}, 'name', this.value)">${escapeHtml(ex.name)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Booking Status</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('excursions', ${idx}, 'bookingStatus', this.value)">${escapeHtml(ex.bookingStatus)}</textarea>
+            </div>
+            <div class="field-group field-span-full">
+              <label class="field-label">Pacing &amp; Accessibility</label>
+              <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('excursions', ${idx}, 'pacing', this.value)">${escapeHtml(ex.pacing)}</textarea>
+            </div>
+          </div>
+          <div class="field-group" style="margin-top:12px;">
+            <label class="field-label">Recommended Gear &amp; Prep</label>
+            <textarea rows="1" class="auto-expand" oninput="handleAutoExpand(this); updateArrayField('excursions', ${idx}, 'gear', this.value)">${escapeHtml(ex.gear)}</textarea>
+          </div>
+          <div class="card-footer">
+            <span class="tag-badge">${escapeHtml(ex.bookingStatus)}</span>
+            <button type="button" class="btn btn-danger-soft" onclick="removeRecord('excursions', ${idx})">Remove</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderDocumentsAndPacking() {
+      const docsEl = document.getElementById("documentsList");
+      docsEl.innerHTML = plannerState.documents.map((doc, idx) => `
+        <div class="card">
+          <div class="checklist-row">
+            <input type="checkbox" class="checklist-checkbox" ${doc.done ? "checked" : ""}
+              onchange="updateArrayField('documents', ${idx}, 'done', this.checked, true)" />
+            <div style="flex:1; min-width:0;">
+              <div class="form-grid">
+                <div class="field-group">
+                  <label class="field-label">Document / Task</label>
+                  <textarea rows="1" class="auto-expand ${doc.done ? "is-checked" : ""}"
+                    oninput="handleAutoExpand(this); updateArrayField('documents', ${idx}, 'task', this.value)">${escapeHtml(doc.task)}</textarea>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Target Timeline</label>
+                  <textarea rows="1" class="auto-expand"
+                    oninput="handleAutoExpand(this); updateArrayField('documents', ${idx}, 'deadline', this.value)">${escapeHtml(doc.deadline)}</textarea>
+                </div>
+              </div>
+              <div class="field-group" style="margin-top:10px;">
+                <label class="field-label">Details (Masked)</label>
+                <textarea rows="1" class="auto-expand"
+                  oninput="handleAutoExpand(this); updateArrayField('documents', ${idx}, 'details', this.value)">${escapeHtml(doc.details)}</textarea>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="tag-badge">${doc.done ? "Completed" : "Pending"} • ${escapeHtml(doc.deadline)}</span>
+            <button type="button" class="btn btn-danger-soft" onclick="removeRecord('documents', ${idx})">Remove</button>
+          </div>
+        </div>
+      `).join("");
+
+      const packEl = document.getElementById("packingList");
+      packEl.innerHTML = plannerState.packing.map((item, idx) => `
+        <div class="card">
+          <div class="checklist-row">
+            <input type="checkbox" class="checklist-checkbox" ${item.packed ? "checked" : ""}
+              onchange="updateArrayField('packing', ${idx}, 'packed', this.checked, true)" />
+            <div style="flex:1; min-width:0;">
+              <div class="form-grid">
+                <div class="field-group field-span-full">
+                  <label class="field-label">Item Description</label>
+                  <textarea rows="1" class="auto-expand ${item.packed ? "is-checked" : ""}"
+                    oninput="handleAutoExpand(this); updateArrayField('packing', ${idx}, 'item', this.value)">${escapeHtml(item.item)}</textarea>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Bag Assignment</label>
+                  <textarea rows="1" class="auto-expand"
+                    oninput="handleAutoExpand(this); updateArrayField('packing', ${idx}, 'bag', this.value)">${escapeHtml(item.bag)}</textarea>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Category</label>
+                  <textarea rows="1" class="auto-expand"
+                    oninput="handleAutoExpand(this); updateArrayField('packing', ${idx}, 'category', this.value)">${escapeHtml(item.category)}</textarea>
+                </div>
+                <div class="field-group field-span-full">
+                  <label class="field-label">Notes</label>
+                  <textarea rows="1" class="auto-expand"
+                    oninput="handleAutoExpand(this); updateArrayField('packing', ${idx}, 'notes', this.value)">${escapeHtml(item.notes)}</textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="tag-badge ${item.bag.includes("Helicopter") ? "tag-coral" : ""}">${escapeHtml(item.bag)}</span>
+            <button type="button" class="btn btn-danger-soft" onclick="removeRecord('packing', ${idx})">Remove</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderBudget() {
+      const totalEstimated = plannerState.budget.reduce((sum, row) => sum + (Number(row.estimated) || 0), 0);
+      const totalActual = plannerState.budget.reduce((sum, row) => sum + (Number(row.actual) || 0), 0);
+      const remaining = totalEstimated - totalActual;
+
+      const bannerEl = document.getElementById("budgetSummaryBanner");
+      bannerEl.innerHTML = `
+        <div>
+          <div class="budget-stat-label">Estimated Extra Budget</div>
+          <div class="budget-stat-val">$${totalEstimated.toLocaleString()}</div>
+        </div>
+        <div>
+          <div class="budget-stat-label">Actual Spent</div>
+          <div class="budget-stat-val">$${totalActual.toLocaleString()}</div>
+        </div>
+        <div>
+          <div class="budget-stat-label">Remaining Balance</div>
+          <div class="budget-stat-val">$${remaining.toLocaleString()}</div>
+        </div>
+      `;
+
+      const listEl = document.getElementById("budgetList");
+      listEl.innerHTML = plannerState.budget.map((row, idx) => `
+        <div class="card card-highlight">
+          <div class="form-grid">
+            <div class="field-group field-span-full">
+              <label class="field-label">Expense Category</label>
+              <textarea rows="1" class="auto-expand"
+                oninput="handleAutoExpand(this); updateArrayField('budget', ${idx}, 'category', this.value)">${escapeHtml(row.category)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Payment Method</label>
+              <textarea rows="1" class="auto-expand"
+                oninput="handleAutoExpand(this); updateArrayField('budget', ${idx}, 'method', this.value)">${escapeHtml(row.method)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Estimated ($ USD)</label>
+              <input type="number" min="0" step="1" value="${Number(row.estimated) || 0}"
+                oninput="updateArrayField('budget', ${idx}, 'estimated', Number(this.value), true)" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Actual ($ USD)</label>
+              <input type="number" min="0" step="1" value="${Number(row.actual) || 0}"
+                oninput="updateArrayField('budget', ${idx}, 'actual', Number(this.value), true)" />
+            </div>
+          </div>
+          <div class="field-group" style="margin-top:10px;">
+            <label class="field-label">Notes</label>
+            <textarea rows="1" class="auto-expand"
+              oninput="handleAutoExpand(this); updateArrayField('budget', ${idx}, 'notes', this.value)">${escapeHtml(row.notes)}</textarea>
+          </div>
+          <div class="card-footer">
+            <span class="tag-badge">${escapeHtml(row.method)}</span>
+            <button type="button" class="btn btn-danger-soft" onclick="removeRecord('budget', ${idx})">Remove</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleAutoExpand(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      if (el.scrollHeight > 0) {
+        el.style.height = el.scrollHeight + "px";
+      }
+    }
+
+    function resizeAllAutoExpandFields(scopeEl = document) {
+      const fields = scopeEl.querySelectorAll("textarea.auto-expand");
+      fields.forEach((field) => {
+        if (field.offsetParent !== null) {
+          handleAutoExpand(field);
+        }
+      });
+    }
+
+    function renderAllSections() {
+      renderOverviewKpis();
+      renderResortProfile();
+      renderFlightsAndTransfers();
+      renderItinerary();
+      renderExcursions();
+      renderDocumentsAndPacking();
+      renderBudget();
+      requestAnimationFrame(() => resizeAllAutoExpandFields());
+    }
+
+    /* ==========================================================================
+       5. EVENT LISTENERS (Tabs, Save Button, Export/Import JSON, Lifecycle)
+       ========================================================================== */
+    document.getElementById("navTabs").addEventListener("click", (event) => {
+      const btn = event.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+      const targetPanel = document.getElementById(btn.dataset.target);
+      if (targetPanel) {
+        targetPanel.classList.add("active");
+        requestAnimationFrame(() => resizeAllAutoExpandFields(targetPanel));
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      resizeAllAutoExpandFields();
+    });
+
+    document.getElementById("btnSaveProgress").addEventListener("click", () => {
+      savePlannerProgress(true);
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      try {
+        const jsonString = JSON.stringify(plannerState, null, 2);
+        const blob = new Blob([jsonString], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = "saint-lucia-honeymoon-planner-masked.json";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Exported masked JSON backup");
+      } catch (err) {
+        showToast("Unable to export JSON in this sandbox");
+      }
+    });
+
+    document.getElementById("fileImportJson").addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!validateStateSchema(parsed)) {
+            showToast("Invalid planner JSON structure");
+            return;
+          }
+          plannerState = parsed;
+          renderAllSections();
+          await savePlannerProgress(true);
+          showToast("Imported JSON & saved progress");
+        } catch (_) {
+          showToast("Could not parse selected JSON file");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    });
+
+    document.getElementById("btnResetPrompt").addEventListener("click", () => {
+      document.getElementById("resetConfirmBanner").classList.add("show");
+    });
+
+    document.getElementById("btnCancelReset").addEventListener("click", () => {
+      document.getElementById("resetConfirmBanner").classList.remove("show");
+    });
+
+    document.getElementById("btnConfirmReset").addEventListener("click", async () => {
+      document.getElementById("resetConfirmBanner").classList.remove("show");
+      plannerState = cloneData(DEFAULT_PLANNER_STATE);
+      renderAllSections();
+      await savePlannerProgress(true);
+      showToast("Restored masked default template");
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        savePlannerProgress(false);
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      savePlannerProgress(false);
+    });
+
+    window.addEventListener("load", () => {
+      initializePlannerStorage();
+    });
+  </script>
+</body>
+</html>
